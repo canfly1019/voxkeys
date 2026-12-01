@@ -348,6 +348,7 @@ class VoxkeysApp:
             "gpustack_stt_model", voxkeys.GPUSTACK_STT_MODELS[0]
         )
         voxkeys.CONFIG["gpustack_polish_model"] = self.cfg["gpustack_polish_model"]
+        voxkeys.CONFIG["polish_base_url"] = self.cfg["polish_base_url"]
         voxkeys.CONFIG["per_app_prompts"] = bool(self.cfg.get("per_app_prompts", False))
         voxkeys.CONFIG["auto_submit"] = bool(self.cfg.get("auto_submit", True))
         voxkeys.CONFIG["record_hotkey"] = self.cfg.get("record_hotkey", "f9")
@@ -1110,7 +1111,7 @@ class VoxkeysApp:
         self.polish_model_frame = tk.Frame(parent, bg=C["base"])
         self.polish_model_frame.pack(fill="x")
         self.polish_model_row = self._row(self.polish_model_frame)
-        self._row_label(self.polish_model_row, "Qwen 模型")
+        self._row_label(self.polish_model_row, "潤稿模型")
         self._entry(self.polish_model_row, self.polish_model_var, secret=False)
         SettingSwitch(parent, "依 App 調整語氣", None,
                       self.per_app_var, self._toggle_per_app_prompts,

@@ -25,7 +25,10 @@ DEFAULT_CONFIG = {
     "gpustack_api_key": "",
     "gpustack_base_url": "",
     "gpustack_stt_model": "breeze-asr-25",
-    "gpustack_polish_model": "",
+    # Polishing goes through the local magpie gateway; the model order of the
+    # group is set in magpie. Speech recognition keeps using GPUStack above.
+    "polish_base_url": "http://127.0.0.1:3425/v1",
+    "gpustack_polish_model": "group/omp-default",
     # Per-app prompts: when on, voxkeys detects the active window and adapts tone
     # (terminal / chat / email / code / social).
     "per_app_prompts": False,
@@ -80,7 +83,7 @@ def load_config():
     if not config.get("gpustack_base_url"):
         config["gpustack_base_url"] = os.environ.get("GPUSTACK_BASE_URL", "")
     if not config.get("gpustack_polish_model"):
-        config["gpustack_polish_model"] = os.environ.get("GPUSTACK_MODEL", "qwen3.8-27b-fp8")
+        config["gpustack_polish_model"] = DEFAULT_CONFIG["gpustack_polish_model"]
 
     return config
 

@@ -86,7 +86,7 @@ Can be modified via the GUI settings page, or edited manually:
 ```json
 {
   "provider": "none",
-  "gpustack_polish_model": "qwen3.8-27b-fp8",
+  "gpustack_polish_model": "group/omp-default",
   "whisper_model": "small",
   "record_hotkey": "f9",
   "language": "zh"
@@ -95,14 +95,16 @@ Can be modified via the GUI settings page, or edited manually:
 
 API key priority: config.json → environment variables (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GROQ_API_KEY`, `GPUSTACK_API_KEY`).
 
-GPUStack supplies both OpenAI-compatible endpoints: `/audio/transcriptions` for
-speech recognition and `/chat/completions` for polishing. The shared
-`GPUSTACK_BASE_URL` includes the API prefix (typically `/v1`); `GPUSTACK_API_KEY`
-authenticates both. Speech recognition and polishing can be selected independently.
+Speech recognition and polishing use separate endpoints. Speech recognition calls
+GPUStack's OpenAI-compatible `/audio/transcriptions`: the shared `GPUSTACK_BASE_URL`
+includes the API prefix (typically `/v1`) and `GPUSTACK_API_KEY` authenticates it.
+Polishing calls `/chat/completions` on the local magpie gateway (`polish_base_url`,
+default `http://127.0.0.1:3425/v1`, no key needed), so the polish model and its
+fallback order are set in magpie rather than here.
 
 Polishing is off by default (`"provider": "none"`). To use it, turn on **AI Polish**
-(this selects GPUStack) or choose **GPUStack (Qwen)** under AI Polish. The Qwen model comes from
-`gpustack_polish_model`, then `GPUSTACK_MODEL`, with `qwen3.8-27b-fp8` as the default.
+(this selects the magpie route) or choose **GPUStack (Qwen)** under AI Polish. The model
+comes from `gpustack_polish_model`, default `group/omp-default` (a magpie group).
 Polishing disables Qwen thinking mode and keeps the existing timeout and retry
 limit. The speech model remains independently configured as `breeze-asr-25`.
 

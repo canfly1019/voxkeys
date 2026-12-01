@@ -681,12 +681,12 @@ def polish_with_claude(text, prompt):
 def polish_with_gpustack(text, prompt):
     import openai
 
-    base_url = CONFIG["gpustack_base_url"].rstrip("/")
+    base_url = CONFIG["polish_base_url"].rstrip("/")
     model = CONFIG["gpustack_polish_model"]
-    if not base_url or not CONFIG["gpustack_api_key"] or not model:
-        raise ValueError("GPUStack endpoint, API key, and polish model are required")
+    if not base_url or not model:
+        raise ValueError("Polish endpoint and model are required")
     client = openai.OpenAI(
-        api_key=CONFIG["gpustack_api_key"],
+        api_key="magpie",  # the local magpie gateway needs no key; the client requires a value
         base_url=base_url,
         timeout=POLISH_TIMEOUT,
         max_retries=POLISH_RETRIES,
@@ -1165,9 +1165,9 @@ def main():
         print("Please set OPENAI_API_KEY (env var or ~/.config/voxkeys/config.json)")
         sys.exit(1)
     if CONFIG["provider"] == "gpustack" and (
-        not CONFIG["gpustack_api_key"] or not CONFIG["gpustack_base_url"]
+        not CONFIG["polish_base_url"] or not CONFIG["gpustack_polish_model"]
     ):
-        print("Please configure the shared GPUStack endpoint and API key")
+        print("Please configure the polish endpoint (polish_base_url) and model")
         sys.exit(1)
 
     hotkey_name = CONFIG.get("hotkey_display") or str(CONFIG["hotkey"]).replace("Key.", "").upper()
